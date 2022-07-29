@@ -23,5 +23,5 @@ Then add this to your emacs config:
       (error "Password not found for %S" params))))
 
 (setq mentor-rtorrent-external-rpc
-      (jjh/fetch-password :host "<hostname>" :user "<username>^rtorrent"))
+      (my/fetch-password :host "<hostname>" :user "<username>^rtorrent"))
 #+END_SRC
