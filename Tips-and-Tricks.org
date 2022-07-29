@@ -1,0 +1,27 @@
+** Use Authinfo.gpg to retrieve the RTorrent URL
+
+This snippet allows you to store your RTorrent RPC URL in a gpg-encrypted file. [[https://lars.ingebrigtsen.no/2019/08/26/setting-up-gpg-for-emacs/][Make sure you have GPG set up before continuing]].
+
+First append to the =~/.authinfo.gpg= file like so:
+
+#+BEGIN_EXAMPLE
+machine <hostname> login <username>^rtorrent password https://<username>:<password>@<hostname>:<port><path>/RPC2
+#+END_EXAMPLE
+
+Then add this to your emacs config:
+
+#+BEGIN_SRC emacs-lisp
+(defun my/fetch-password (&rest params)
+  "Fetch password from ~/authinfo.gpg."
+  (require 'auth-source)
+  (let ((match (car (apply 'auth-source-search params))))
+    (if match
+        (let ((secret (plist-get match :secret)))
+          (if (functionp secret)
+              (funcall secret)
+            secret))
+      (error "Password not found for %S" params))))
+
+(setq mentor-rtorrent-external-rpc
+      (jjh/fetch-password :host "<hostname>" :user "<username>^rtorrent"))
+#+END_SRC
