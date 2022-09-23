@@ -1,0 +1,3 @@
+Welcome to the Mentor wiki!
+
+See the page on [[https://github.com/skangas/mentor/wiki/Tips-and-Tricks][Tips and Tricks]], and feel free to contribute to the wiki.
